@@ -1,0 +1,46 @@
+.add-location {
+  text-align: center;
+  padding: 2rem;
+}
+
+.locations-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.location-tile {
+  padding: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  background-color: #f0f0f0;
+  cursor: pointer;
+}
+
+.location-tile.selected {
+  background-color: #99ff99;
+}
+
+.new-location-input {
+  margin-top: 1rem;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.go-back-button,
+.next-button {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 1.5rem;
+  background-color: #99ff99;
+  color: #000;
+  cursor: pointer;
+}

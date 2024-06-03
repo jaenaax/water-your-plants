@@ -1,0 +1,14 @@
+.next-button {
+    background-color: #99ff99;
+    border: none;
+    border-radius: 1rem;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  
+  .arrow-icon {
+    margin-left: 0.5rem;
+  }
+  

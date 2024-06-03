@@ -1,0 +1,11 @@
+.tabs-container {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* IE 10+ */
+  }
+  
+  .tabs-container::-webkit-scrollbar { 
+    width: 0;  /* Remove scrollbar space */
+    height: 0; 
+  }

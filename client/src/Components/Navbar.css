@@ -1,0 +1,127 @@
+/* Gemeinsame Stile für beide Navigationsleisten */
+.navbar {
+  display: flex;
+  height: 69px;
+  align-items: center;
+  gap: 30px;
+  border-radius: 50px;
+  background: #38565E;
+  box-shadow: 0px 8px 23.8px 0px rgba(0, 0, 0, 0.18);
+}
+
+.navbar.desktop {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.navbar.desktop .navbar-item a {
+  background-color: transparent; /* Keine Hintergrundfarbe für Desktop-Navigation */
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.navbar.desktop .navbar-item a.active {
+  color: #92FB73; /* Textfarbe für aktiven Zustand auf Desktop */
+}
+
+.navbar.mobile {
+  display: none;
+  position: fixed;
+  bottom: 10px;
+  width: 90%;
+  left: 50%;
+  transform: translateX(-50%);
+  justify-content: space-around;
+  box-sizing: border-box;
+  background: #2E3A3F;
+  padding: 12px;
+  border-radius: 50px;
+}
+
+.navbar-list {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.navbar-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.navbar-item a {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.navbar.mobile .navbar-item a {
+  background-color: #264047; /* Hintergrundfarbe für inaktive Icons */
+}
+
+.navbar.mobile .navbar-item a.active {
+  background-color: #92FB73; /* Hintergrundfarbe für aktive Icons */
+}
+
+.icon {
+  width: 20px; /* Größe der Icons angepasst */
+  height: 20px; /* Größe der Icons angepasst */
+  background-size: contain;
+  background-repeat: no-repeat;
+  display: inline-block;
+}
+
+.home-icon {
+  background-image: url('../assets/nav-bar-icons/home-white.png'); /* Pfad zum inaktiven Icon */
+}
+
+.favorites-icon {
+  background-image: url('../assets/nav-bar-icons/favorites-white.png'); /* Pfad zum inaktiven Icon */
+}
+
+.profile-icon {
+  background-image: url('../assets/nav-bar-icons/user-white.png'); /* Pfad zum inaktiven Icon */
+}
+
+.navbar-item a.active .home-icon {
+  background-image: url('../assets/nav-bar-icons/home-dark.png'); /* Pfad zum aktiven Icon */
+}
+
+.navbar-item a.active .favorites-icon {
+  background-image: url('../assets/nav-bar-icons/favorites-dark.png'); /* Pfad zum aktiven Icon */
+}
+
+.navbar-item a.active .profile-icon {
+  background-image: url('../assets/nav-bar-icons/user-dark.png'); /* Pfad zum aktiven Icon */
+}
+
+/* Media queries to switch between desktop und mobile */
+@media (min-width: 768px) {
+  .navbar.desktop {
+    display: flex;
+  }
+  .navbar.mobile {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .navbar.desktop {
+    display: none;
+  }
+  .navbar.mobile {
+    display: flex;
+  }
+}

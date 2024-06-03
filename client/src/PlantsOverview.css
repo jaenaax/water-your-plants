@@ -1,0 +1,18 @@
+.plants-overview {
+    padding: 20px;
+    color: white;
+  }
+  
+  .tabs-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  
+  .add-button {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  

@@ -1,0 +1,44 @@
+.add-plant {
+  text-align: center;
+  padding: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+  color: #ffffff;
+}
+
+input,
+textarea {
+  width: 100%;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background-color: #e0e0e0;
+}
+
+textarea {
+  height: 10rem;
+}
+
+.button-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+}
+
+.go-back-button,
+.add-plant-button {
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 1.5rem;
+  background-color: #99ff99;
+  color: #000;
+  cursor: pointer;
+}

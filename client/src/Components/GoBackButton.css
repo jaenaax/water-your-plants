@@ -1,0 +1,17 @@
+.go-back-button {
+    background-color: #99FF99;
+    color: #3E5866;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .go-back-button .icon {
+    font-size: 20px;
+  }
+  

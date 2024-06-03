@@ -1,0 +1,35 @@
+.notify-button {
+  display: flex;
+  align-items: center;
+  background-color: #3E5866;
+  border: none;
+  border-radius: 30px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.notify-button:hover {
+  background-color: #324955;
+}
+
+.icon {
+  background-color: #99FF99;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  margin-right: 10px;
+}
+
+.icon img {
+  width: 24px;
+  height: 24px; 
+}
+
+.text {
+  color: white;
+  font-size: 16px;
+}

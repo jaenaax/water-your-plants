@@ -1,0 +1,25 @@
+.button {
+    background-color: #99FF99;
+    color: black;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .button.secondary {
+    background-color: transparent;
+    color: white;
+    border: 2px solid #99FF99;
+  }
+  
+  .button:hover {
+    background-color: #88e688;
+  }
+  
+  .button.secondary:hover {
+    background-color: #99FF99;
+    color: black;
+  }
+  

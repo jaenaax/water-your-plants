@@ -1,0 +1,68 @@
+.tab-button {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    border: none;
+    background-color: white;
+    color: #3E5866;
+    border-radius: 30px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .tab-button .icon {
+    margin-right: 10px;
+    width: 24px; /* Passe die Größe an, wenn nötig */
+    height: 24px; /* Passe die Größe an, wenn nötig */
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-color: transparent;
+
+  }
+  
+  .tab-button .tab-label {
+    font-size: 16px;
+  }
+  
+  .tab-button.active {
+    background-color: #3E5866;
+    color: white;
+  }
+  
+  .tab-button.active .icon {
+    filter: none; /* Entferne den Filter, um das aktive Icon zu zeigen */
+  }
+  
+  .living-room-icon {
+    background-image: url('../assets/icons/livingroom-dark-icon.png'); /* Pfad zum inaktiven Icon */
+  }
+  
+  .tab-button.active .living-room-icon {
+    background-image: url('../assets/icons/livingroom-white-icon.png'); /* Pfad zum aktiven Icon */
+  }
+  
+  .bedroom-icon {
+    background-image: url('../assets/icons/bed-dark-icon.png'); /* Pfad zum inaktiven Icon */
+  }
+  
+  .tab-button.active .bedroom-icon {
+    background-image: url('../assets/icons/bed-white-icon.png'); /* Pfad zum aktiven Icon */
+  }
+  
+  .stairway-icon {
+    background-image: url('../assets/icons/stairway-dark-icon.png'); /* Pfad zum inaktiven Icon */
+  }
+  
+  .tab-button.active .stairway-icon {
+    background-image: url('../assets/icons/stairway-white-icon.png'); /* Pfad zum aktiven Icon */
+  }
+  
+  .window-icon {
+    background-image: url('../assets/icons/window-dark-icon.png'); /* Pfad zum inaktiven Icon */
+  }
+  
+  .tab-button.active .window-icon {
+    background-image: url('../assets/icons/window-white-icon.png'); /* Pfad zum aktiven Icon */
+  }

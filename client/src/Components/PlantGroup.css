@@ -1,0 +1,13 @@
+.plant-group {
+    margin-bottom: 20px;
+  }
+  
+  .plant-group-list {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  
+  .plant-card {
+    margin: 10px;
+  }
+  
