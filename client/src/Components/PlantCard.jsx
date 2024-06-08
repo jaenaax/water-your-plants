@@ -8,7 +8,7 @@ const PlantCard = ({ plant }) => {
       <div className="plant-card-content">
         <img src={plant.image} alt={plant.name} className="plant-icon" />
         <div className="plant-info">
-          <h3>{plant.name}</h3>
+          <h3>{plant.nickname}</h3>
         </div>
       </div>
       <div className="plant-water-level">

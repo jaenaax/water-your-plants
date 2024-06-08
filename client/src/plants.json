@@ -12,17 +12,6 @@
     },
     {
         "id": 2,
-        "type": "Aglaonema",
-        "nickname": "Kolbenfaden",
-        "water_consumption": 2,
-        "location": ["schatten, halbschatten"],
-        "toxic": true,
-        "airpurification": "mäßige Luftreinigung",
-        "difficulty": "einfach",
-        "image": "null"
-    },
-    {
-        "id": 3,
         "type": "Alocasia",
         "nickname": "Elefantenohr",
         "water_consumption": 3,
@@ -33,8 +22,8 @@
         "image": "alocasia.webp"
     },
     {
-        "id": 4,
-        "type": "null",
+        "id": 3,
+        "type": "Aloë Vera",
         "art": "Aloë Vera",
         "nickname": "Wüstenlilie",
         "water_consumption": 1,
@@ -45,7 +34,7 @@
         "image": "aloë-vera.webp"
     },
     {
-        "id": 5,
+        "id": 4,
         "type": "Anthurium",
         "nickname": "Flamingoblumen",
         "water_consumption": 2,
@@ -56,9 +45,9 @@
         "image": "anthurium.webp"
     },
     {
-        "id": 6,
+        "id": 5,
         "art": "Aralia",
-        "type": "null",
+        "type": "Polyscias",
         "nickname": "Polyscias",
         "water_consumption": 3,
         "location": ["halbschatten"],
@@ -68,9 +57,9 @@
         "image": "aralia.webp"
     },
     {
-        "id": 7,
+        "id": 6,
         "art": "Areca",
-        "type": "null",
+        "type": "Goldfruchtpalme",
         "nickname": "Goldfruchtpalme",
         "water_consumption": 3,
         "location": ["halbschatten"],
@@ -80,19 +69,8 @@
         "image": "areca.webp"
     },
     {
-        "id": 8,
-        "type": "Asparagus",
-        "nickname": "Zier-Spargel",
-        "water_consumption": 2,
-        "location": ["halbschatten"],
-        "toxic": true,
-        "airpurification": "mäßige Luftreinigung",
-        "difficulty": "durchschnitt",
-        "image": "null"
-    },
-    {
-        "id": 9,
-        "type": "null",
+        "id": 7,
+        "type": "Schusterpalme",
         "art": "Aspidistra",
         "nickname": "Schusterpalme",
         "water_consumption": 2,
@@ -103,8 +81,8 @@
         "image": "aspidistra.webp"
     },
     {
-        "id": 10,
-        "type": "null",
+        "id": 8,
+        "type": "Nestfarn",
         "art": "Asplenium",
         "nickname": "Nestfarn",
         "water_consumption": 3,
@@ -112,11 +90,11 @@
         "toxic": false,
         "airpurification": "starke Luftreinigung",
         "difficulty": "durchschnitt",
-        "image": "null"
+        "image": "Asplenium.jpg"
     },
     {
-        "id": 11,
-        "type": "null",
+        "id": 9,
+        "type": "Elefantenfuß",
         "art": "Beaucarnea",
         "Spitzname": "Elefantenfuß",
         "water_consumption": 1,
@@ -124,10 +102,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "einfach",
-        "image": "null"
+        "image": "Beaucarnea.jpg"
     },
     {
-        "id": 12,
+        "id": 10,
         "type": "Begonia",
         "nickname": "Forellenbegonie",
         "water_consumption": 3,
@@ -138,7 +116,7 @@
         "image": "begonia.webp"
     },
     {
-        "id": 13,
+        "id": 11,
         "type": "Cactaceae",
         "Spitzname": "Kaktus",
         "water_consumption": 1,
@@ -149,7 +127,7 @@
         "image": "cactaceae.webp"
     },
     {
-        "id": 14,
+        "id": 12,
         "type": "Caladium",
         "nickname": "Kaladie",
         "water_consumption": 2,
@@ -157,11 +135,11 @@
         "toxic": true,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "schwierig",
-        "image": "null"
+        "image": "Caladium.jpg"
     },
     {
-        "id": 15,
-        "type": "null",
+        "id": 13,
+        "type": "Pfeilwurze",
         "art": "Calathea",
         "Spitzname": "Pfeilwurze",
         "water_consumption": 3,
@@ -172,7 +150,7 @@
         "image": "calathea.webp"
     },
     {
-        "id": 16,
+        "id": 14,
         "type": "Caryota",
         "Spitzname": "Fischschwanzpalme",
         "water_consumption": 3,
@@ -183,8 +161,8 @@
         "image": "caryota.webp"
     },
     {
-        "id": 17,
-        "type": "null",
+        "id": 15,
+        "type": "Leuchterblume",
         "art": "Ceropegia",
         "nickname": "Leuchterblume",
         "water_consumption": 1,
@@ -192,10 +170,10 @@
         "toxic": false,
         "Luftreinigung": "mäßige Luftreinigung",
         "difficulty": "einfach",
-        "image": "null"
+        "image": "Ceropegia.jpg"
     },
     {
-        "id": 18,
+        "id": 16,
         "type": "Chamaedorea",
         "Spitzname": "Bergpalme",
         "water_consumption": 3,
@@ -203,10 +181,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "durchschnitt",
-        "image": "null"
+        "image": "Chamaedorea.jpg"
     },
     {
-        "id": 19,
+        "id": 17,
         "type": "Chlorophytum",
         "nickname": "Grünlilie",
         "water_consumption": 2,
@@ -217,10 +195,10 @@
         "image": "chlorophytum.webp"
     },
     {
-        "id": 20,
-        "type": "null",
+        "id": 18,
+        "type": "Cissus",
         "art": "Cissus",
-        "Spitzname": "null",
+        "Spitzname": "Cissus",
         "water_consumption": 2,
         "location": ["halbschatten"],
         "toxic": false,
@@ -229,7 +207,7 @@
         "image": "cissus.webp"
     },
     {
-        "id": 21,
+        "id": 19,
         "type": "Clusia",
         "nickname": "Balsamapfel",
         "water_consumption": 2,
@@ -240,8 +218,8 @@
         "image": "clusia.webp"
     },
     {
-        "id": 22,
-        "type": "null",
+        "id": 20,
+        "type": "Kaffeepflanze",
         "art": "Coffea Arabica",
         "nickname": "Kaffeepflanze",
         "water_consumption": 2,
@@ -252,7 +230,7 @@
         "image": "coffea-arabica.webp"
     },
     {
-        "id": 23,
+        "id": 21,
         "type": "Cordyline",
         "Spitzname": "Keulenlilie",
         "water_consumption": 2,
@@ -263,7 +241,7 @@
         "image": "cordyline.webp"
     },
     {
-        "id": 24,
+        "id": 22,
         "type": "Crassula",
         "nickname": "Jadestrauch",
         "water_consumption": 1,
@@ -274,7 +252,7 @@
         "image": "crassula.webp"
     },
     {
-        "id": 25,
+        "id": 23,
         "type": "Croton",
         "nickname": "Wunderstrauch",
         "water_consumption": 3,
@@ -285,7 +263,7 @@
         "image": "croton.webp"
     },
     {
-        "id": 26,
+        "id": 24,
         "type": "Dieffenbachia",
         "nickname": "Schweigrohr",
         "water_consumption": 2,
@@ -296,7 +274,7 @@
         "image": "dieffenbachia.webp"
     },
     {
-        "id": 27,
+        "id": 25,
         "type": "Dracaena",
         "nickname": "Drachenbaum",
         "water_consumption": 1,
@@ -307,29 +285,18 @@
         "image": "dracaena.webp"
     },
     {
-        "id": 28,
+        "id": 26,
         "type": "Echeveria",
-        "nickname": "null",
+        "nickname": "Echeveria",
         "water_consumption": 1,
         "location": ["sonnig"],
         "toxic": true,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "einfach",
-        "image": "null"
+        "image": "Echeveria.jpg"
     },
     {
-        "id": 29,
-        "type": "Epiphyllum",
-        "nickname": "Sägekaktus",
-        "water_consumption": 1,
-        "location": ["halbschatten"],
-        "toxic": true,
-        "airpurification": "mäßige Luftreinigung",
-        "difficulty": "einfach",
-        "image": "null"
-    },
-    {
-        "id": 30,
+        "id": 27,
         "type": "Fatsia",
         "Spitzname": "Zimmeraralie",
         "water_consumption": 2,
@@ -340,7 +307,7 @@
         "image": "fatsia.webp"
     },
     {
-        "id": 31,
+        "id": 28,
         "type": "Ficus",
         "nickname": "Gummibaum",
         "water_consumption": 3,
@@ -351,7 +318,7 @@
         "image": "ficus.webp"
     },
     {
-        "id": 32,
+        "id": 29,
         "type": "Hedera",
         "nickname": "Efeu",
         "water_consumption": 3,
@@ -362,9 +329,9 @@
         "image": "hedera.webp"
     },
     {
-        "id": 33,
+        "id": 30,
         "type": "Heteropanax",
-        "nickname": "null",
+        "nickname": "Heteropanax",
         "water_consumption": 3,
         "location": ["sonnig"],
         "toxic": true,
@@ -373,9 +340,9 @@
         "image": "heteropanax.webp"
     },
     {
-        "id": 34,
+        "id": 31,
         "type": "Homalomena",
-        "nickname": "null",
+        "nickname": "Homalomena",
         "water_consumption": 3,
         "location": ["halbschatten"],
         "toxic": true,
@@ -384,7 +351,7 @@
         "image": "homalomena.webp"
     },
     {
-        "id": 35,
+        "id": 32,
         "type": "Kentia-palme",
         "nickname": "Howea Fosteriana",
         "water_consumption": 3,
@@ -392,10 +359,10 @@
         "toxic": false,
         "airpurification": "starke Luftreinigung",
         "difficulty": "einfach",
-        "image": "null"
+        "image": "Kentia-palme.jpg"
     },
     {
-        "id": 36,
+        "id": 33,
         "type": "Licuala Grandis",
         "nickname": "Fächerpalme",
         "water_consumption": 2,
@@ -403,10 +370,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "schwierig",
-        "image": "null"
+        "image": "Licuala-Grandis.jpg"
     },
     {
-        "id": 37,
+        "id": 34,
         "type": "Maranta",
         "nickname": "Gebetspflanze",
         "water_consumption": 3,
@@ -414,10 +381,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "durchschnitt",
-        "image": "null"
+        "image": "Maranta.jpg"
     },
     {
-        "id": 38,
+        "id": 35,
         "type": "Monstera",
         "Spitzname": "Fensterblatt",
         "water_consumption": 2,
@@ -428,7 +395,7 @@
         "image": "monstera.webp"
     },
     {
-        "id": 39,
+        "id": 36,
         "type": "Musa",
         "nickname": "Bananenpflanze",
         "water_consumption": 3,
@@ -439,7 +406,7 @@
         "image": "musa.webp"
     },
     {
-        "id": 40,
+        "id": 37,
         "type": "Nephrolepis",
         "Spitzname": "Schwertfarn",
         "water_consumption": 3,
@@ -447,10 +414,10 @@
         "toxic": false,
         "airpurification": "starke Luftreinigung",
         "difficulty": "schwierig",
-        "image": "null"
+        "image": "Nephrolepis.jpg"
     },
     {
-        "id": 41,
+        "id": 38,
         "type": "Pachira",
         "nickname": "Glückskastanie",
         "water_consumption": 1,
@@ -461,7 +428,7 @@
         "image": "pachira.webp"
     },
     {
-        "id": 42,
+        "id": 39,
         "type": "Peperomia",
         "nickname": "Zwergpfeffer",
         "water_consumption": 2,
@@ -472,7 +439,7 @@
         "image": "peperomia.webp"
     },
     {
-        "id": 43,
+        "id": 40,
         "type": "Phalaenopsis",
         "nickname": "Orchidee",
         "water_consumption": 1,
@@ -483,7 +450,7 @@
         "image": "phalaenopsis.webp"
     },
     {
-        "id": 44,
+        "id": 41,
         "type": "Philodendron",
         "nickname": "Baumfreund",
         "water_consumption": 2,
@@ -494,7 +461,7 @@
         "image": "philodendron.webp"
     },
     {
-        "id": 45,
+        "id": 42,
         "type": "Phlebodium",
         "Spitzname": "Tüpfelfarn",
         "water_consumption": 3,
@@ -505,7 +472,7 @@
         "image": "phlebodium.webp"
     },
     {
-        "id": 46,     
+        "id": 43,     
         "type": "Phoenix",
         "Spitzname": "Dattelpalme",
         "water_consumption": 3,
@@ -516,7 +483,7 @@
         "image": "phoenix.webp"
     },
     {
-        "id": 47,
+        "id": 44,
         "type": "Pilea",
         "nickname": "Pfannkuchenpflanze",
         "water_consumption": 2,
@@ -524,10 +491,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "durchschnitt",
-        "image": "null"
+        "image": "Pilea.jpg"
     },
     {
-        "id": 48,
+        "id": 45,
         "type": "Platycerium",
         "Spitzname": "Geweihfarn",
         "water_consumption": 2,
@@ -535,10 +502,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "durchschnitt",
-        "image": "null"
+        "image": "Platycerium.jpg"
     },
     {
-        "id": 49,
+        "id": 46,
         "type": "Rhapis",
         "nickname": "Steckenpalme",
         "water_consumption": 1,
@@ -546,10 +513,10 @@
         "toxic": false,
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "einfach",
-        "image": "null"
+        "image": "Rhapis.jpg"
     },
     {
-        "id": 50,
+        "id": 47,
         "type": "Rhipsalis",
         "nickname": "Korallenkaktus",
         "water_consumption": 1,
@@ -560,7 +527,7 @@
         "image": "rhipsalis.webp"
     },
     {
-        "id": 51,
+        "id": 48,
         "type": "Sansevieria",
         "nickname": "Bogenhanf",
         "water_consumption": 1,
@@ -571,7 +538,7 @@
         "image": "sansevieria.webp"
     },
     {
-        "id": 52,
+        "id": 49,
         "type": "Schefflera",
         "Spitzname": "Strahlenaralie",
         "water_consumption": 3,
@@ -582,7 +549,7 @@
         "image": "schefflera.webp"
     },
     {
-        "id": 53,
+        "id": 50,
         "type": "Scindapsus",
         "Spitzname": "Efeutute",
         "water_consumption": 2,
@@ -593,7 +560,7 @@
         "image": "scindapsus.webp"
     },
     {
-        "id": 54,
+        "id": 51,
         "type": "Spathiphyllum",
         "nickname": "Einblatt",
         "water_consumption": 3,
@@ -604,7 +571,7 @@
         "image": "spathiphyllum.webp"
     },
     {
-        "id": 55,
+        "id": 52,
         "type": "Strelitzia",
         "nickname": "Paradiesvogelblume",
         "water_consumption": 3,
@@ -615,7 +582,7 @@
         "image": "strelitzia.webp"
     },
     {
-        "id": 56,
+        "id": 53,
         "type": "Syngonium",
         "Spitzname": "Arrowhead",
         "water_consumption": 2,
@@ -626,20 +593,9 @@
         "image": "syngonium.webp"
     },
     {
-        "id": 57,
-        "type": "Tradescantia",
-        "nickname": "Wanderjude",
-        "water_consumption": 2,
-        "location": ["halbschatten"],
-        "toxic": true,
-        "airpurification": "mäßige Luftreinigung",
-        "difficulty": "durchschnitt",
-        "image": "tradescantica.webp"
-    },
-    {
-        "id": 58,
+        "id": 54,
         "type": "Veitchia",
-        "nickname": null,
+        "nickname": "Veitchia",
         "water_consumption": 3,
         "location": ["schatten, halbschatten"],
         "toxic": false,
@@ -648,7 +604,7 @@
         "image": "veitchia.webp"
     },
     {
-        "id": 59,
+        "id": 55,
         "type": "Yucca",
         "nickname": "Palmlilie",
         "water_consumption": 1,
@@ -659,7 +615,7 @@
         "image": "yucca.webp"
     },
     {
-        "id": 60,
+        "id": 56,
         "type": "Zamioculcas",
         "nickname": "Glücksfeder",
         "water_consumption": 1,
