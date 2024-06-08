@@ -6,7 +6,7 @@ const PlantCard = ({ plant }) => {
   return (
     <div className="plant-card">
       <div className="plant-card-content">
-        <img src={plant.icon} alt={plant.name} className="plant-icon" />
+        <img src={plant.image} alt={plant.name} className="plant-icon" />
         <div className="plant-info">
           <h3>{plant.name}</h3>
         </div>
