@@ -13,6 +13,11 @@
   background-color: #324955;
 }
 
+.button-container {
+  display: flex;
+  justify-content: center;
+}
+
 .icon {
   background-color: #99FF99;
   border-radius: 50%;

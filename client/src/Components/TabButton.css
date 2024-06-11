@@ -29,6 +29,7 @@
   .tab-button.active {
     background-color: #3E5866;
     color: white;
+    border: none; 
   }
   
   .tab-button.active .icon {

@@ -11,6 +11,7 @@
   .plant-detail-card h2 {
     font-size: 24px;
     margin-bottom: 10px;
+    text-align: left; 
   }
   
   .plant-detail-card p {
@@ -24,11 +25,12 @@
     margin: 20px 0;
   }
   
+
   .plant-detail-card .plant-stats {
     display: flex;
     justify-content: space-between;
     margin-bottom: 20px;
-  }
+  } 
   
   .plant-detail-card .stat {
     text-align: center;
