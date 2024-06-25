@@ -1,32 +1,70 @@
-var mqtt = require('mqtt')
+const fs = require('fs');
+const path = require('path');
+const mqtt = require('mqtt');
 
-var options = {
+// Pfad zur JSON-Datei
+const jsonFilePath = path.join(__dirname, 'humidityData.json');
+
+// Dummy-Daten für initialen Start der JSON-Datei
+const initialData = {
+  station1: {
+    value: 0,
+    timestamp: null,
+  },
+  station2: {
+    value: 0,
+    timestamp: null,
+  },
+  station3: {
+    value: 0,
+    timestamp: null,
+  },
+};
+
+// Falls die Datei nicht existiert, wird sie mit den initialen Daten erstellt
+if (!fs.existsSync(jsonFilePath)) {
+  fs.writeFileSync(jsonFilePath, JSON.stringify(initialData, null, 2));
+}
+
+const options = {
     host: '0c06c5714f6b4f1b8bbf6f20de94526c.s1.eu.hivemq.cloud',
     port: 8883,
     protocol: 'mqtts',
     username: 'wateryourplants',
     password: 'WaterYourPlants5'
-}
+  };
 
-// initialize the MQTT client
-var client = mqtt.connect(options);
+// Verbindung zum MQTT-Broker herstellen
+const client = mqtt.connect(options);
 
-// setup the callbacks
 client.on('connect', function () {
-    console.log('Connected');
+  console.log('Connected to MQTT broker');
+  client.subscribe('station1/humidity');
+  client.subscribe('station2/humidity');
+  client.subscribe('station3/humidity');
 });
 
 client.on('error', function (error) {
-    console.log(error);
+  console.error('MQTT Error:', error);
 });
 
-client.on('message', function (topic, message) {
-    // called each time a message is received
-    console.log(message.toString());
+client.on('message', async function (topic, message) {
+  const value = parseFloat(message.toString());
+  const station = topic.split('/')[0];
+
+  // Daten aktualisieren
+  const rawData = fs.readFileSync(jsonFilePath);
+  const jsonData = JSON.parse(rawData);
+
+  if (jsonData.hasOwnProperty(station)) {
+    jsonData[station] = {
+      value: value,
+      timestamp: new Date().toISOString(),
+    };
+
+    fs.writeFileSync(jsonFilePath, JSON.stringify(jsonData, null, 2));
+    console.log('Humidity data updated:', jsonData);
+  } else {
+    console.error('Unknown station:', station);
+  }
 });
-
-// subscribe to topic 'my/test/topic'
-client.subscribe('pico/humidity');
-
-// publish message 'Hello' to topic 'my/test/topic'
-client.publish('pico/humidity', 'Hello');

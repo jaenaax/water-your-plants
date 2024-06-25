@@ -1,15 +1,31 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import NotifyButton from './NotifyButton';
 import './PlantDetailCard.css';
 import { deletePlantFromDatabase } from '../../api';
+import { getHumidityData } from '../../api';
 
+const PlantDetailCard = ({ plant, onDelete }) => {
+  const [humidity, setHumidity] = useState(null);
 
+  useEffect(() => {
+    const fetchHumidityData = async () => {
+      try {
+        const data = await getHumidityData();
+        const plantHumidity = data.find(d => d.station === plant.station);
+        setHumidity(plantHumidity ? plantHumidity.value : 'No data');
+      } catch (error) {
+        console.error('Error fetching humidity data:', error);
+      }
+    };
 
-const PlantDetailCard = ({ plant }) => {
+    fetchHumidityData();
+
+    const interval = setInterval(fetchHumidityData, 5000); // Fetch data every 5 seconds
+    return () => clearInterval(interval); // Clean up interval on component unmount
+  }, [plant.station]);
 
   const handleDelete = async () => {
     try {
-      console.log(plant._id)
       await deletePlantFromDatabase(plant._id);
       onDelete(plant._id);
     } catch (error) {
@@ -24,12 +40,8 @@ const PlantDetailCard = ({ plant }) => {
       <img src={plant.image} alt="plant-img" className="plant-icon" />
       <div className="plant-stats">
         <div className="stat">
-          <h3>{plant.soilMoisture}%</h3>
+          <h3>{humidity}%</h3>
           <p>Humidity</p>
-        </div>
-        <div className="stat">
-          <h3>{plant.temperature}°C</h3>
-          <p>Temperature</p>
         </div>
         <button onClick={handleDelete}>Delete</button>
       </div>

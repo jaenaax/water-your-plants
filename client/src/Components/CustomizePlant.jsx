@@ -1,30 +1,42 @@
-import React, { useState } from 'react';
-import './CustomizePlant.css';
+import React, { useEffect, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { addPlantToDatabase } from '../../api';
+import { addPlantToDatabase, getHumidityData, deleteHumidityData } from '../../api';
+import './CustomizePlant.css';
 
 const CustomizePlant = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [temperature, setTemperature] = useState(22); // Default value
-  const [soilMoisture, setSoilMoisture] = useState(60); // Default value
+  const [humidityData, setHumidityData] = useState([]);
+  const [selectedStation, setSelectedStation] = useState('');
   const navigate = useNavigate();
   const location = useLocation();
   const selectedPlant = location.state?.selectedPlant || {};
   const selectedLocations = location.state?.locations || [];
 
+  useEffect(() => {
+    const fetchHumidityData = async () => {
+      try {
+        const data = await getHumidityData();
+        setHumidityData(data);
+      } catch (error) {
+        console.error('Error fetching humidity data:', error);
+      }
+    };
+
+    fetchHumidityData();
+  }, []);
+
   const handleAddPlant = async () => {
-    if (name.trim() !== '' && selectedLocations.length > 0) {
+    if (name.trim() !== '' && selectedLocations.length > 0 && selectedStation !== '' && selectedPlant.image) {
       const plantData = {
         name,
         description,
         locations: selectedLocations,
-        soilMoisture: parseInt(soilMoisture), // Ensure correct naming
-        temperature: parseInt(temperature), // Ensure correct naming
-        image: '/src/assets/plantsImages/' + selectedPlant.image || 'default-icon.png',
+        station: selectedStation,
+        image: `/src/assets/plantsImages/${selectedPlant.image || 'default-icon.png'}`,
+        humidity: humidityData[selectedStation]?.value || 0,
+        timestamp: humidityData[selectedStation]?.timestamp || null,
       };
-
-      console.log('Sending plant data:', plantData); // Debugging log
 
       try {
         await addPlantToDatabase(plantData);
@@ -37,52 +49,74 @@ const CustomizePlant = () => {
     }
   };
 
+  const handleDeleteHumidityData = async () => {
+    try {
+      await deleteHumidityData();
+      const initialData = {
+        station1: {
+          value: 0,
+          timestamp: null,
+        },
+        station2: {
+          value: 0,
+          timestamp: null,
+        },
+        station3: {
+          value: 0,
+          timestamp: null,
+        },
+      };
+      setHumidityData(Object.keys(initialData).map(station => ({
+        station: station,
+        value: initialData[station].value,
+        timestamp: initialData[station].timestamp,
+      })));
+      console.log('Humidity data deleted successfully');
+    } catch (error) {
+      console.error('Error deleting humidity data:', error.response?.data || error.message);
+    }
+  };
+
   return (
     <div className="customize-plant">
-      <h1>add plant</h1>
-      <h2>personalize your plant</h2>
+      <h1>Add Plant</h1>
+      <h2>Personalize your plant</h2>
       <div className="form-group">
-        <label htmlFor="plant-name">name</label>
+        <label htmlFor="plant-name">Name</label>
         <input
           id="plant-name"
           type="text"
-          placeholder="enter name of plant"
+          placeholder="Enter name of plant"
           value={name}
           onChange={(e) => setName(e.target.value)}
         />
       </div>
       <div className="form-group">
-        <label htmlFor="plant-description">description</label>
+        <label htmlFor="plant-description">Description</label>
         <textarea
           id="plant-description"
-          placeholder="description of plant"
+          placeholder="Description of plant"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
         />
       </div>
       <div className="form-group">
-        <label htmlFor="plant-temperature">temperature (°C)</label>
-        <input
-          id="plant-temperature"
-          type="number"
-          placeholder="enter temperature"
-          value={temperature}
-          onChange={(e) => setTemperature(e.target.value)}
-        />
-      </div>
-      <div className="form-group">
-        <label htmlFor="plant-moisture">soil moisture (%)</label>
-        <input
-          id="plant-moisture"
-          type="number"
-          placeholder="enter soil moisture"
-          value={soilMoisture}
-          onChange={(e) => setSoilMoisture(e.target.value)}
-        />
+        <label htmlFor="humidity-station">Select Humidity Station</label>
+        <select
+          id="humidity-station"
+          value={selectedStation}
+          onChange={(e) => setSelectedStation(e.target.value)}
+        >
+          <option value="">Select Station</option>
+          {humidityData.map((data, index) => (
+            <option key={index} value={data.station}>{`Station ${data.station.replace('station', '')}`}</option>
+          ))}
+        </select>
       </div>
       <div className="button-group">
-        <button className="go-back-button" onClick={() => navigate(-1)}>go back</button>
-        <button className="add-plant-button" onClick={handleAddPlant}>add plant</button>
+        <button className="go-back-button" onClick={() => navigate(-1)}>Go Back</button>
+        <button className="add-plant-button" onClick={handleAddPlant}>Add Plant</button>
+        <button className="delete-humidity-data-button" onClick={handleDeleteHumidityData}>Delete Humidity Data</button>
       </div>
     </div>
   );

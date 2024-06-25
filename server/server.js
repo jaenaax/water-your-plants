@@ -1,7 +1,10 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-const Plant = require('./models/Plant'); 
+const path = require('path');
+const fs = require('fs');
+const plantRouter = require('./routes/plants'); // Importiere den Router für Pflanzen
+const mqttSubscribe = require('./MQTT/mqtt_subscribe'); // Stellen Sie sicher, dass das MQTT-Skript ausgeführt wird
 
 const app = express();
 
@@ -13,52 +16,21 @@ mongoose.connect('mongodb://localhost:27017/plants', {
   useUnifiedTopology: true,
 });
 
-app.get('/api/plants', async (req, res) => {
-  try {
-    const plants = await Plant.find();
-    res.json(plants);
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
-});
+// Verwende den Router für Pflanzen
+app.use('/api/plants', plantRouter);
 
-app.post('/api/plants', async (req, res) => {
-  const { name, description, locations, soilMoisture, temperature, image } = req.body;
+// Pfad zur JSON-Datei für Feuchtigkeitsdaten
+const jsonFilePath = path.join(__dirname, 'humidityData.json');
 
-  if (!name || !locations || soilMoisture === undefined || temperature === undefined || !image) {
-    return res.status(400).json({ message: 'All fields are required' });
-  }
-
-  const newPlant = new Plant({
-    name,
-    description,
-    locations,
-    soilMoisture,
-    temperature,
-    image,
-  });
-
-  try {
-    await newPlant.save();
-    res.status(201).json(newPlant);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
-
-// DELETE-Route zum Löschen einer Pflanze
-app.delete('/api/plants/:id', async (req, res) => {
-  const { id } = req.params;
-
-  try {
-    const deletedPlant = await Plant.findByIdAndDelete(id);
-    if (!deletedPlant) {
-      return res.status(404).json({ message: 'Plant not found' });
+// API-Endpunkt für Feuchtigkeitsdaten
+app.get('/api/humidity-data', (req, res) => {
+  fs.readFile(jsonFilePath, 'utf8', (err, data) => {
+    if (err) {
+      console.error('Error reading humidity data:', err);
+      return res.status(500).json({ error: 'Internal Server Error' });
     }
-    res.status(200).json({ message: 'Plant deleted successfully' });
-  } catch (error) {
-    res.status(500).json({ message: error.message });
-  }
+    res.json(JSON.parse(data));
+  });
 });
 
 app.listen(5001, () => {
