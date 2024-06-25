@@ -43,14 +43,28 @@ const Home = () => {
     setJustWatered(justWatered);
   };
 
-  return (
+
+    return (
+      <section className="home">
+        <h1>Water your plants</h1>
+        <div class="water today">
+          <PlantGroup title="Water Today" plants={waterToday} /></div>
+        <div class="water soon">
+          <PlantGroup title="Water Soon" plants={waterSoon} /></div>
+       <div class="just watered">
+          <PlantGroup title="Just Watered" plants={justWatered} /> </div>
+          </section> 
+    );
+  
+
+  /* return (
     <div className="home">
       <h1>Water your plants</h1>
       <PlantGroup title="Water Today" plants={waterToday} />
       <PlantGroup title="Water Soon" plants={waterSoon} />
       <PlantGroup title="Just Watered" plants={justWatered} />
     </div>
-  );
+  ); */
 };
 
 export default Home;

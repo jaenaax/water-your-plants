@@ -1,4 +1,4 @@
-.home {
+/* .home {
   padding: 20px;
 }
 
@@ -6,12 +6,59 @@
   margin-bottom: 20px;
   gap: 20px;
   display: flex;
-width: 392px;
-flex-direction: column;
-align-items: flex-start;
-gap: 12px;
-grid-row: 1;
-grid-column-gap: 3
+  width: 392px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  grid-row: 1;
+  grid-column-gap: 3
+} */ 
+
+
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
 }
+
+.home {
+  padding: 20px;
+}
+
+h1 {
+  text-align: start;
+  margin-bottom: 20px;
+}
+
+h2 {
+  text-align: start;
+  margin-bottom: 20px;
+}
+
+.watering-schedule {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.water-today,
+.water-soon,
+.just-watered {
+  padding: 10px;
+}
+
+.plant-card{
+  display: flex;
+  border-radius: 30px;
+  text-align: start;
+  align-items: start;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+
+
+
 
 
