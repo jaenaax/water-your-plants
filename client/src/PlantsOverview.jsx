@@ -41,7 +41,7 @@ const PlantsOverview = () => {
   return (
     <div className="plants-overview">
       <h1>your plants</h1>
-      <Tabs activeTabs={activeTabs} setActiveTabs={setActiveTabs} />
+     {/* <Tabs activeTabs={activeTabs} setActiveTabs={setActiveTabs} /> */}
       <PlantDetailList plants={filteredPlants} />
       <AddButton onClick={handleAddPlantClick} />
     </div>
