@@ -19,6 +19,7 @@ const PlantDetailList = () => {
     fetchPlants();
   }, []);
 
+
   return (
     <div className="plant-detail-list">
       {plants.map(plant => (

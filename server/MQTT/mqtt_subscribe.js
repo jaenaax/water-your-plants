@@ -18,7 +18,7 @@ const initialData = {
   station3: {
     value: 0,
     timestamp: null,
-  },
+  }
 };
 
 // Falls die Datei nicht existiert, wird sie mit den initialen Daten erstellt
@@ -27,12 +27,12 @@ if (!fs.existsSync(jsonFilePath)) {
 }
 
 const options = {
-    host: '0c06c5714f6b4f1b8bbf6f20de94526c.s1.eu.hivemq.cloud',
-    port: 8883,
-    protocol: 'mqtts',
-    username: 'wateryourplants',
-    password: 'WaterYourPlants5'
-  };
+  host: '0c06c5714f6b4f1b8bbf6f20de94526c.s1.eu.hivemq.cloud',
+  port: 8883,
+  protocol: 'mqtts',
+  username: 'wateryourplants',
+  password: 'WaterYourPlants5'
+};
 
 // Verbindung zum MQTT-Broker herstellen
 const client = mqtt.connect(options);
@@ -52,19 +52,29 @@ client.on('message', async function (topic, message) {
   const value = parseFloat(message.toString());
   const station = topic.split('/')[0];
 
+  if (isNaN(value)) {
+    console.error('Invalid value:', message.toString());
+    return;
+  }
+
   // Daten aktualisieren
-  const rawData = fs.readFileSync(jsonFilePath);
-  const jsonData = JSON.parse(rawData);
+  try {
+    const rawData = fs.readFileSync(jsonFilePath, 'utf8');
+    const jsonData = JSON.parse(rawData);
 
-  if (jsonData.hasOwnProperty(station)) {
-    jsonData[station] = {
-      value: value,
-      timestamp: new Date().toISOString(),
-    };
+    if (jsonData.hasOwnProperty(station)) {
+      jsonData[station] = {
+        value: value,
+        timestamp: new Date().toISOString(),
+      };
 
-    fs.writeFileSync(jsonFilePath, JSON.stringify(jsonData, null, 2));
-    console.log('Humidity data updated:', jsonData);
-  } else {
-    console.error('Unknown station:', station);
+      const jsonString = JSON.stringify(jsonData, null, 2);
+      fs.writeFileSync(jsonFilePath, jsonString);
+      console.log('Humidity data updated:', jsonData);
+    } else {
+      console.error('Unknown station:', station);
+    }
+  } catch (error) {
+    console.error('Error updating humidity data:', error);
   }
 });

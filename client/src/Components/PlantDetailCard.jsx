@@ -2,11 +2,25 @@ import React, { useEffect, useState } from 'react';
 import NotifyButton from './NotifyButton';
 import './PlantDetailCard.css';
 import { deletePlantFromDatabase } from '../../api';
-import { getHumidityData } from '../../api';
+import humidityJson from '../../../server/MQTT/humidityData.json'
 
 const PlantDetailCard = ({ plant, onDelete }) => {
-  const [humidity, setHumidity] = useState(null);
-
+  
+  useEffect(() => {
+    const fetchHumidityData = async () => {
+      fetch(humidityJson)
+        .then(response => response.json())
+        .then(data => {
+          // Hier kannst du die Daten verwenden
+         console.log(data);
+    }
+  )
+  .catch(error => console.error('Error:', error));
+    }
+    fetchHumidityData();
+  });
+  
+  /** 
   useEffect(() => {
     const fetchHumidityData = async () => {
       try {
@@ -24,6 +38,8 @@ const PlantDetailCard = ({ plant, onDelete }) => {
     return () => clearInterval(interval); // Clean up interval on component unmount
   }, [plant.station]);
 
+  */
+
   const handleDelete = async () => {
     try {
       await deletePlantFromDatabase(plant._id);
@@ -40,7 +56,7 @@ const PlantDetailCard = ({ plant, onDelete }) => {
       <img src={plant.image} alt="plant-img" className="plant-icon" />
       <div className="plant-stats">
         <div className="stat">
-          <h3>{humidity}%</h3>
+          <h3>30%</h3>
           <p>Humidity</p>
         </div>
         <button onClick={handleDelete}>Delete</button>

@@ -1,41 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, {useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { addPlantToDatabase, getHumidityData, deleteHumidityData } from '../../api';
+import { addPlantToDatabase} from '../../api';
 import './CustomizePlant.css';
 
 const CustomizePlant = () => {
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [humidityData, setHumidityData] = useState([]);
-  const [selectedStation, setSelectedStation] = useState('');
+  const [station, setStation] = useState([]);
   const navigate = useNavigate();
   const location = useLocation();
   const selectedPlant = location.state?.selectedPlant || {};
   const selectedLocations = location.state?.locations || [];
 
-  useEffect(() => {
-    const fetchHumidityData = async () => {
-      try {
-        const data = await getHumidityData();
-        setHumidityData(data);
-      } catch (error) {
-        console.error('Error fetching humidity data:', error);
-      }
-    };
-
-    fetchHumidityData();
-  }, []);
 
   const handleAddPlant = async () => {
-    if (name.trim() !== '' && selectedLocations.length > 0 && selectedStation !== '' && selectedPlant.image) {
+    if (name.trim() !== '' && selectedLocations.length > 0 && selectedPlant.image) {
       const plantData = {
         name,
         description,
         locations: selectedLocations,
-        station: selectedStation,
+        station,
         image: `/src/assets/plantsImages/${selectedPlant.image || 'default-icon.png'}`,
-        humidity: humidityData[selectedStation]?.value || 0,
-        timestamp: humidityData[selectedStation]?.timestamp || null,
       };
 
       try {
@@ -45,35 +30,11 @@ const CustomizePlant = () => {
         console.error('Error adding plant:', error.response?.data || error.message);
       }
     } else {
-      console.error('All fields are required.');
-    }
-  };
-
-  const handleDeleteHumidityData = async () => {
-    try {
-      await deleteHumidityData();
-      const initialData = {
-        station1: {
-          value: 0,
-          timestamp: null,
-        },
-        station2: {
-          value: 0,
-          timestamp: null,
-        },
-        station3: {
-          value: 0,
-          timestamp: null,
-        },
-      };
-      setHumidityData(Object.keys(initialData).map(station => ({
-        station: station,
-        value: initialData[station].value,
-        timestamp: initialData[station].timestamp,
-      })));
-      console.log('Humidity data deleted successfully');
-    } catch (error) {
-      console.error('Error deleting humidity data:', error.response?.data || error.message);
+      console.error('All fields are required.', name, description, selectedLocations, station, selectedPlant.image);
+      console.log('Name:', name);
+      console.log('Selected Locations:', selectedLocations);
+      console.log('Selected Station:', station);
+      console.log('Selected Plant Image:', selectedPlant.image);
     }
   };
 
@@ -104,19 +65,18 @@ const CustomizePlant = () => {
         <label htmlFor="humidity-station">Select Humidity Station</label>
         <select
           id="humidity-station"
-          value={selectedStation}
-          onChange={(e) => setSelectedStation(e.target.value)}
+          value={station}
+          onChange={(e) => setStation(e.target.value)}
         >
           <option value="">Select Station</option>
-          {humidityData.map((data, index) => (
-            <option key={index} value={data.station}>{`Station ${data.station.replace('station', '')}`}</option>
-          ))}
-        </select>
+          <option value="station1">Station 1</option>
+          <option value="station2">Station 2</option> 
+          <option value="station3">Station 3</option>         
+          </select>
       </div>
       <div className="button-group">
         <button className="go-back-button" onClick={() => navigate(-1)}>Go Back</button>
         <button className="add-plant-button" onClick={handleAddPlant}>Add Plant</button>
-        <button className="delete-humidity-data-button" onClick={handleDeleteHumidityData}>Delete Humidity Data</button>
       </div>
     </div>
   );

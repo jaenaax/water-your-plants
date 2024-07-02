@@ -1,14 +1,14 @@
 {
   "station1": {
-    "value": null,
-    "timestamp": null
+    "value": -0.5729167,
+    "timestamp": "2024-06-29T13:23:29.278Z"
   },
   "station2": {
-    "value": null,
-    "timestamp": null
+    "value": 1.09375,
+    "timestamp": "2024-06-29T13:23:29.277Z"
   },
   "station3": {
-    "value": null,
-    "timestamp": null
+    "value": -2.517361,
+    "timestamp": "2024-06-29T13:23:32.331Z"
   }
 }

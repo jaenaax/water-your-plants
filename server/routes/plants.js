@@ -14,27 +14,28 @@ router.get('/', async (req, res) => {
 
 // POST /api/plants - Neue Pflanze hinzufügen
 router.post('/', async (req, res) => {
-  const { name, description, locations, humidityData, image } = req.body;
-
-  if (!name || !locations || !humidityData || !image) {
-    return res.status(400).json({ message: 'All fields are required' });
-  }
-
-  const newPlant = new Plant({
-    name,
-    description,
-    locations,
-    humidityData,
-    image,
+    const { name, description, locations, station, image } = req.body;
+  
+    if (!name || !locations || !station || !image) {
+        console.log(name, location, station, image)
+      return res.status(400).json({ message: 'All fields are required'});
+    }
+  
+    const newPlant = new Plant({
+      name,
+      description,
+      locations,
+      station,
+      image,
+    });
+  
+    try {
+      await newPlant.save();
+      res.status(201).json(newPlant);
+    } catch (error) {
+      res.status(400).json({ message: error.message });
+    }
   });
-
-  try {
-    await newPlant.save();
-    res.status(201).json(newPlant);
-  } catch (error) {
-    res.status(400).json({ message: error.message });
-  }
-});
 
 // DELETE /api/plants/:id - Pflanze löschen
 router.delete('/:id', async (req, res) => {
