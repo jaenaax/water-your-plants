@@ -48,8 +48,8 @@ const AddLocation = () => {
           </button>
         ))}
         {!addingLocation && <AddButton onClick={() => setAddingLocation(true)} />}
-      </div>
-      {addingLocation && (
+     </div>
+      {/** {addingLocation && (
         <div className="new-location-input">
           <input
             type="text"
@@ -59,7 +59,7 @@ const AddLocation = () => {
           />
           <button onClick={handleAddLocation}>Add</button>
         </div>
-      )}
+      )}*/} 
       <div className="next-button-container">
         <NextButton onClick={handleNextClick} />
       </div>

@@ -9,6 +9,11 @@ import CustomizePlant from './Components/CustomizePlant';
 import ChooseLocation from './Components/ChooseLocation';
 import './App.css';
 
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("../sw");
+}
+
+
 const App = () => {
   return (
     <Router>

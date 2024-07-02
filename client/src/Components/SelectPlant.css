@@ -28,8 +28,8 @@
   
   .next-button {
     position: fixed;
-    bottom: 5px; 
-    right: 1%; 
+    bottom: 20px; 
+    right: 5%; 
     transform: translateX(-50%);
     margin-top: 20px;
     padding: 10px 20px;
@@ -42,8 +42,8 @@
   
   .next-button:disabled {
     position: fixed;
-    bottom: 5px; 
-    right: 1%; 
+    bottom: 20px; 
+    right: 5%; 
     transform: translateX(-50%);
     border-radius: 30px;
     background-color: #ccc;
@@ -53,6 +53,8 @@
     width: 100px;
     height: 100px;
     border-radius: 50px;
+    margin: auto auto;
+    padding-bottom: 20px;
   }
 
 

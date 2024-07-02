@@ -27,30 +27,35 @@ input, textarea {
 
 .button-group {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   width: 100%;
   max-width: 400px;
 }
 
 .go-back-button { 
   position: fixed;
-  bottom: 5px; 
-  left: 1%;
+  bottom: 20px; 
+  left: 5%;
   padding: 10px 20px;
   border-radius: 30px;
-  background-color: #99FF99;
+  background-color: #92FB73;
   color: black;
   cursor: pointer;
+  border: none;
 }
 
 .add-plant-button {
+  position: fixed;
+  bottom: 20px; 
+  right: 5%;
   padding: 10px 20px;
   border-radius: 30px;
-  background-color: #99FF99;
+  background-color: #92FB73;
   color: black;
   cursor: pointer;
+  border: none;
 }
 
 .go-back-button:hover, .add-plant-button:hover {
-  background-color: #99FF99;
+  background-color: #92FB73;
 } 

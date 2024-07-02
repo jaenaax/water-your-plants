@@ -36,7 +36,7 @@
   display: none;
   position: fixed;
   bottom: 10px;
-  width: 90%;
+  width: 60%;
   left: 50%;
   transform: translateX(-50%);
   justify-content: space-around;
@@ -83,19 +83,19 @@
 }
 
 .icon {
-  width: 20px; /* Größe der Icons angepasst */
-  height: 20px; /* Größe der Icons angepasst */
+  width: 24px; 
+  height: 24px; 
   background-size: contain;
   background-repeat: no-repeat;
   display: inline-block;
 }
 
 .home-icon {
-  background-image: url('../assets/nav-bar-icons/home-white.png'); /* Pfad zum inaktiven Icon */
+  background-image: url('../assets/nav-bar-icons/home_icon_white.png'); /* Pfad zum inaktiven Icon */
 }
 
 .favorites-icon {
-  background-image: url('../assets/nav-bar-icons/favorites-white.png'); /* Pfad zum inaktiven Icon */
+  background-image: url('../assets/nav-bar-icons/heart_icon_white.png'); /* Pfad zum inaktiven Icon */
 }
 
 .profile-icon {
@@ -103,11 +103,11 @@
 }
 
 .navbar-item a.active .home-icon {
-  background-image: url('../assets/nav-bar-icons/home-dark.png'); /* Pfad zum aktiven Icon */
+  background-image: url('../assets/nav-bar-icons/home_icon_dark.png'); /* Pfad zum aktiven Icon */
 }
 
 .navbar-item a.active .favorites-icon {
-  background-image: url('../assets/nav-bar-icons/favorites-dark.png'); /* Pfad zum aktiven Icon */
+  background-image: url('../assets/nav-bar-icons/heart_icon_dark.png'); /* Pfad zum aktiven Icon */
 }
 
 .navbar-item a.active .profile-icon {

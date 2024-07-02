@@ -18,7 +18,7 @@
   justify-content: center;
 }
 
-.icon {
+.notify-icon {
   background-color: #99FF99;
   border-radius: 50%;
   display: flex;
@@ -34,7 +34,7 @@
   height: 24px; 
 }
 
-.text {
+.notify-text {
   color: white;
   font-size: 16px;
 }

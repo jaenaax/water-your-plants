@@ -49,16 +49,17 @@ const ChooseLocation = () => {
             <span>{loc}</span>
           </div>
         ))}
-        <AddButton onClick={handleAddLocation} />
+        {/**<AddButton onClick={handleAddLocation} />*/}
       </div>
-      <input
+      {/** <input
         type="text"
         value={newLocation}
         onChange={(e) => setNewLocation(e.target.value)}
         placeholder="New location"
-      />
+      />*/}
+      
       <button className="next-button" onClick={handleNextClick} disabled={selectedLocations.length === 0}>
-        next →
+        next
       </button>
     </div>
   );

@@ -7,7 +7,7 @@ const GoBackButton = () => {
 
   return (
     <button className="go-back-button" onClick={() => navigate(-1)}>
-      <span className="text"> ← go back</span>
+      <span className="text">go back</span>
     </button>
   );
 };
