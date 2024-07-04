@@ -46,7 +46,9 @@
     right: 5%; 
     transform: translateX(-50%);
     border-radius: 30px;
-    background-color: #ccc;
+    background-color: #7BAB6E;
+    color: white;
+    cursor: not-allowed;
   }
   
   .plant-image {
@@ -67,3 +69,9 @@
   .go-back-button:hover, .add-plant-button:hover {
     background-color: #99FF99;
   } 
+
+  @media (max-width: 767px) {
+    .go-back-button {
+      bottom: 40px,
+    }
+  }

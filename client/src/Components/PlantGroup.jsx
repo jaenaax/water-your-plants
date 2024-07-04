@@ -1,5 +1,5 @@
-import React from 'react';
 import PlantCard from './PlantCard';
+import React from 'react';
 import './PlantGroup.css';
 
 const PlantGroup = ({ title, plants }) => {

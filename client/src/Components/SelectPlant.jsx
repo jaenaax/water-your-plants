@@ -37,7 +37,7 @@ const SelectPlant = () => {
         ))}
       </div>
       <button className="next-button" onClick={handleNextClick} disabled={!selectedPlant}>
-        next →
+        next
       </button>
     </div>
   );

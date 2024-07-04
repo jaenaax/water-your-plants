@@ -1,6 +1,8 @@
-const express = require('express');
-const router = express.Router();
+var express = require('express'),
+    router = express.Router();
+
 const Plant = require('../models/Plant');
+
 
 // GET /api/plants - Alle Pflanzen abrufen
 router.get('/', async (req, res) => {
@@ -14,13 +16,16 @@ router.get('/', async (req, res) => {
 
 // POST /api/plants - Neue Pflanze hinzufügen
 router.post('/', async (req, res) => {
+  console.log("backend")
     const { name, description, locations, station, image } = req.body;
   
     if (!name || !locations || !station || !image) {
-        console.log(name, location, station, image)
-      return res.status(400).json({ message: 'All fields are required'});
-    }
-  
+        console.log("name", name, location, station, image)
+        console.log("ReqBody:", req.body);
+       res.status(400).json({ message: 'All fields are required'});
+       return
+    } 
+    
     const newPlant = new Plant({
       name,
       description,
@@ -29,8 +34,10 @@ router.post('/', async (req, res) => {
       image,
     });
   
+    
     try {
       await newPlant.save();
+      console.log(newPlant)
       res.status(201).json(newPlant);
     } catch (error) {
       res.status(400).json({ message: error.message });

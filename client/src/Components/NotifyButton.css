@@ -24,17 +24,18 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 40px;
-  height: 40px;
+  width: 24px;
+  height: 24px;
   margin-right: 10px;
 }
 
-.icon img {
-  width: 24px;
-  height: 24px; 
+.notify-img {
+  width: 16px;
+  height: 16px; 
 }
 
 .notify-text {
   color: white;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 600;
 }

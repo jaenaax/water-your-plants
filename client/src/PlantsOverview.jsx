@@ -38,10 +38,13 @@ const PlantsOverview = () => {
 
   return (
     <div className="plants-overview">
-      <h1>your plants</h1>
+      <div className='hori-div'>
+        <h1>your plants</h1>
+        <AddButton onClick={handleAddPlantClick} />
+      </div>
      {/* <Tabs activeTabs={activeTabs} setActiveTabs={setActiveTabs} /> */}
       <PlantDetailList plants={plants} />
-      <AddButton onClick={handleAddPlantClick} />
+      
     </div>
   );
 };

@@ -22,9 +22,12 @@ const CustomizePlant = () => {
         station,
         image: `/src/assets/plantsImages/${selectedPlant.image || 'default-icon.png'}`,
       };
-
+      console.log("HALLOOOOOO", plantData);
       try {
-        await addPlantToDatabase(plantData);
+        
+        const response = await addPlantToDatabase(plantData);
+        console.log("hier")
+        console.log(response)
         navigate('/plants-overview');
       } catch (error) {
         console.error('Error adding plant:', error.response?.data || error.message);

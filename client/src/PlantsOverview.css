@@ -8,17 +8,26 @@
     gap: 10px;
     margin-bottom: 20px;
   }
+
+  .hori-div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
   
   .add-button {
-    position: fixed;
-    bottom: 20px; 
-    left: 50%; 
-    transform: translateX(-50%);
     border-radius: 30px;
     margin-top: 20px;
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 16px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .add-button:hover {
+    background-color: #92FB73;
   }
   
   .h1 {

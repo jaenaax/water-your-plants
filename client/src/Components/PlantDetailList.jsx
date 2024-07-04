@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import PlantDetailCard from './PlantDetailCard';
-import { getPlants } from '../../api';
+import { getPlants, deletePlantFromDatabase } from '../../api';
 import './PlantDetailList.css';
 
 const PlantDetailList = () => {
@@ -19,11 +19,20 @@ const PlantDetailList = () => {
     fetchPlants();
   }, []);
 
+  const handleDelete = async (plantId) => {
+    try {
+      await deletePlantFromDatabase(plantId);
+      setPlants(plants.filter(plant => plant._id !== plantId));
+    } catch (error) {
+      console.error('Error deleting plant:', error);
+    }
+  };
+
 
   return (
     <div className="plant-detail-list">
       {plants.map(plant => (
-        <PlantDetailCard key={plant._id} plant={plant} />
+        <PlantDetailCard key={plant._id} plant={plant} onDelete={handleDelete}/>
       ))}
     </div>
   );
