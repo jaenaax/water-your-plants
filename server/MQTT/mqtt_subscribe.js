@@ -8,15 +8,15 @@ const jsonFilePath = path.join(__dirname, 'humidityData.json');
 // Dummy-Daten für initialen Start der JSON-Datei
 const initialData = {
   station1: {
-    value: 0,
+    value: 53,
     timestamp: null,
   },
   station2: {
-    value: 0,
+    value: 10,
     timestamp: null,
   },
   station3: {
-    value: 0,
+    value: 87,
     timestamp: null,
   }
 };
