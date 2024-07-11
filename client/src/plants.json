@@ -624,5 +624,27 @@
         "airpurification": "mäßige Luftreinigung",
         "difficulty": "einfach",
         "image": "zamioculcas.webp"
-    }
+    },
+     {
+        "id": 57,
+        "type": "Ctenanthe burle",
+        "nickname": "Marante",
+        "water_consumption": 1,
+        "location": ["schatten, halbschatten"],
+        "toxic": true,
+        "airpurification": "mäßige Luftreinigung",
+        "difficulty": "einfach",
+        "image": "marante.png" 
+     },
+     {
+        "id": 58,
+        "type": "Watermelon",
+        "nickname": "Watermelon",
+        "water_consumption": 1,
+        "location": ["schatten, halbschatten"],
+        "toxic": true,
+        "airpurification": "mäßige Luftreinigung",
+        "difficulty": "einfach",
+        "image": "watermelon.png" 
+     }
 ]
