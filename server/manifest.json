@@ -1,0 +1,29 @@
+{
+    "theme_color" : "#ffffff",
+    "background_color" : "#264047",
+    "theme-color" : "#000000",
+    "display" : "standalone",
+    "scope" : "/" ,
+    "start_url" : "/home",
+    "name" : "water your plants",
+    "short_name" : "water plants",
+    "description" : "App to remind you to water your plants",
+
+    "icons": [
+        {
+            "src": "/assets/icons/logoplants.png",
+            "sizes": "192x192" ,
+            "type": "image/png",
+            "purpose": "maskable"     
+        },
+
+        {
+            "src": "/assets/icons/logoplants.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ], 
+
+    "prefer_related_applications": false
+}
