@@ -11,18 +11,17 @@
 
     "icons": [
         {
-            "src": "/assets/icons/logoplants.png",
-            "sizes": "192x192" ,
-            "type": "image/png",
-            "purpose": "maskable"     
+            "src": "/assets/icons/appicon.png",
+            "sizes": "144x144" ,
+            "type": "image/png"
         },
-
         {
-            "src": "/assets/icons/logoplants.png",
+            "src": "/assets/icons/appicon.png",
             "sizes": "512x512",
             "type": "image/png",
             "purpose": "maskable"
         }
+        
     ], 
 
     "prefer_related_applications": false

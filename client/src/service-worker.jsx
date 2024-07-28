@@ -5,7 +5,7 @@ const urlsToCache = [
   '/index.html',
   '/index.css',
   '/app.jsx',
-  '/assets/icons/logoplants.png',
+  '/assets/icons/applogo.png',
   '/manifest.json'
   // Füge hier weitere Ressourcen hinzu
 ];

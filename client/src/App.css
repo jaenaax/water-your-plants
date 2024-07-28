@@ -5,7 +5,7 @@
   text-align: center;
   background-color: #264047;
   color: #FFF;
-  /* width: 100vw; */
+  width: 100vw; 
   height: 100vh;
   display: flex;
   flex-direction: column;

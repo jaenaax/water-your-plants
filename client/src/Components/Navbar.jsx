@@ -32,7 +32,7 @@ const Navbar = () => {
               Plants Overview
             </Link>
           </li>
-         <li className="navbar-item">
+         {/*<li className="navbar-item">
             <Link 
               to="/profile" 
               className={activeTab === '/profile' ? 'active' : ''}
@@ -40,7 +40,8 @@ const Navbar = () => {
             > 
               Profile
             </Link>
-          </li>
+          </li> */}
+
         </ul>
       </nav>
       <nav className="navbar mobile">
@@ -63,7 +64,7 @@ const Navbar = () => {
               <span className="icon favorites-icon"></span>
             </Link>
           </li>
-          <li className="navbar-item">
+          {/*<li className="navbar-item">
             <Link 
               to="/profile" 
               className={activeTab === '/profile' ? 'active' : ''}
@@ -71,7 +72,7 @@ const Navbar = () => {
             >
               <span className="icon profile-icon"></span>
             </Link>
-          </li>
+          </li> */}
         </ul>
       </nav>
     </div>
