@@ -1,25 +1,51 @@
 # Water your plants
-## Beschreibung
-Dies ist eine Progressive Web App, die es ermäglicht Nutzer:innen eine Sammlung ihrer Pflanzen anzulegen. Die Nutzer:innen können hierbei zwischen 3 Stationen auswählen die mit einem Microcontroller verbunden sind, die die Bodenfeuchtgkeit messen.
+A Progressive Web App that helps users monitor and manage their plants using real-time soil moisture data from connected hardware stations.
+
+##Features
+
+- Create and manage a personal plant collection
+- Connect plants to physical measurement stations (microcontroller-based)
+- Monitor real-time soil moisture levels
+- Get insights to prevent over- or underwatering
+- Responsive design (usable on mobile & desktop)
 
 
-## Getting started
+##Project Overview
 
-## Installation
+This project combines web development and hardware integration to create a smart plant care system.
 
-$ git clone ''
-$ cd ../path/to/the/file
-$ npm install
+Users can assign their plants to one of three physical stations equipped with microcontrollers that measure soil moisture. The collected data is processed and displayed in the web app, enabling better plant care decisions.
+
+
+#Tech Stack
+
+##Frontend
+- React
+- JavaScript
+- HTML, CSS
+
+#Hardware / Integration
+- Microcontroller (soil moisture sensors)
+
+##Tools
+- Git / GitLab
+- npm
+
+# Getting started
+
+##Clone the repository
+$ git clone <repo-url>
+$ cd water-your-plants
+
+##Install dependencies
+$npm install
+
+##Start the app
 $ npm start
 
 
-# Technologien
-## 
-- React
-- 
-
-
-# Autorinnen
+# Autors
+Jana Eichholz
 # 
 - Jana Eichholz je056
 - Sophia Ladwig sl161
