@@ -44,9 +44,5 @@ $npm install
 $ npm start
 
 
-# Autors
+# Author
 Jana Eichholz
-# 
-- Jana Eichholz je056
-- Sophia Ladwig sl161
-
