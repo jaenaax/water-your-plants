@@ -34,7 +34,7 @@ Users can assign their plants to one of three physical stations equipped with mi
 # Getting started
 
 ## Clone the repository
-$ git clone <repo-url>
+$ git clone https://gitlab.mi.hdm-stuttgart.de/je067/water-your-plants.git
 $ cd water-your-plants
 
 ## Install dependencies
